@@ -69,7 +69,7 @@ export default function SideBarComentarios({
 
 		const intervalo = setInterval(buscarComentarios, 2000);
 		return () => clearInterval(intervalo);
-	}, [postId]);
+	}, []);
 
 	return (
 		<div className="w-[500px] bg-white rounded-2xl shadow-lg border border-slate-200 p-6 h-[700px] flex flex-col">

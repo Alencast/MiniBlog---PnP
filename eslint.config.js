@@ -28,6 +28,7 @@ export default defineConfig([
     },
     rules: {
       '@typescript-eslint/no-deprecated': 'error',
+      'react-hooks/exhaustive-deps': 'error',
     },
   },
 
