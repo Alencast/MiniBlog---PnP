@@ -3,10 +3,10 @@ import { BrTextarea, BrButton, BrInput } from "@govbr-ds/react-components";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import PublicarService from "../services/models/PublicarService";
-import type { Post } from "../pages/Home/index";
+import type { Publicacao } from "../models/Publicacao";
 
 type FormPublicarProps = {
-	onPublicar: (post: Post) => void;
+	onPublicar: (post: Publicacao) => void;
 };
 const schema = yup.object().shape({
 	titulo: yup.string().required("Título é obrigatório"),

@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-import type { Post } from "../pages/Home/index";
+import type { Publicacao } from "../models/Publicacao";
 
 import SideBarComentarios from "./SideBarComentarios";
 import PublicarService from "../services/models/PublicarService";
 
 type CardPostProps = {
-	post: Post;
+	post: Publicacao;
 };
 
 export default function CardPost({ post }: CardPostProps) {
