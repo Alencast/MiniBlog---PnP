@@ -1,0 +1,38 @@
+@startuml
+title Ciclo de Vida dos Requisitos - MiniBlog
+
+[*] --> Identificado : Necessidade identificada
+
+state "Identificado" as Identificado
+state "Especificado" as Especificado
+state "Em validação" as Validacao
+state "Aprovado" as Aprovado
+state "Em desenvolvimento" as Desenvolvimento
+state "Implementado" as Implementado
+state "Em verificação" as Verificacao
+state "Disponibilizado" as Disponibilizado
+state "Em manutenção" as Manutencao
+state "Retirado" as Retirado
+
+Identificado --> Especificado : Requisito documentado
+
+Especificado --> Validacao : Revisão iniciada
+Validacao --> Especificado : Ajustes solicitados
+Validacao --> Aprovado : Requisito aceito
+Validacao --> Retirado : Requisito rejeitado
+
+Aprovado --> Desenvolvimento : Implementação iniciada
+Desenvolvimento --> Implementado : Desenvolvimento concluído
+Implementado --> Verificacao : Testes iniciados
+
+Verificacao --> Desenvolvimento : Falhas encontradas
+Verificacao --> Disponibilizado : Critérios atendidos
+
+Disponibilizado --> Manutencao : Necessidade de manutenção
+Manutencao --> Disponibilizado : Manutenção concluída
+
+Disponibilizado --> Especificado : Alteração solicitada
+Disponibilizado --> Retirado : Funcionalidade descontinuada
+
+Retirado --> [*]
+@enduml
